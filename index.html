@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣工時與加班費計算機 | 線上免費勞基法工時試算與簽到表匯出</title>
+    <meta name="description" content="專為台灣勞工與HR設計的工時計算機。符合勞基法第24條加班費率（1.34x、1.67x），支援自訂時薪、休息時間扣除，一鍵快速計算每日工時並免費匯出 PDF 簽到表檔案。">
+    <!-- 引入 Google Fonts (Outfit 與 Noto Sans TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 頂部漸層背景與標題 -->
+    <header class="app-header">
+        <div class="header-bg-gradient"></div>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fa-solid fa-calculator-combined logo-icon"></i>
+                <span class="logo-text">TaiwanTime</span>
+            </div>
+            <h1>台灣工時與加班費計算機</h1>
+            <p class="subtitle">依據勞基法第 24 條標準設計，極速計算每日工時與薪資，支援一鍵匯出</p>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- 基礎設定卡片 -->
+        <section class="card settings-card animate-fade-in" id="settings-section">
+            <h2 class="card-title"><i class="fa-solid fa-sliders text-accent"></i> 基礎薪資設定</h2>
+            <div class="settings-grid">
+                <div class="input-group">
+                    <label for="base-wage">基本時薪 (TWD)</label>
+                    <div class="input-with-icon">
+                        <span class="input-icon">$</span>
+                        <input type="number" id="base-wage" value="190" min="0" placeholder="請輸入時薪">
+                    </div>
+                    <span class="input-hint">現行法定基本時薪為 190 元</span>
+                </div>
+                <div class="input-group">
+                    <label for="standard-hours">每日法定正常工時</label>
+                    <div class="input-with-icon">
+                        <input type="number" id="standard-hours" value="8" min="1" max="12">
+                        <span class="input-unit">小時</span>
+                    </div>
+                    <span class="input-hint">超出此時數將自動計算加班費</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主要計算卡片與明細 -->
+        <div class="workspace-grid">
+            <!-- 左側：每日工時輸入 -->
+            <section class="card timesheet-card animate-fade-in delay-100">
+                <div class="timesheet-header">
+                    <h2 class="card-title"><i class="fa-solid fa-calendar-week text-accent"></i> 本週工時明細</h2>
+                    <button class="btn btn-secondary btn-sm" id="btn-clear-all">
+                        <i class="fa-solid fa-trash-can"></i> 清空資料
+                    </button>
+                </div>
+                
+                <div class="days-list" id="days-container">
+                    <!-- 星期一至星期日將由 JavaScript 動態生成 -->
+                </div>
+            </section>
+
+            <!-- 右側：計算結果面板 -->
+            <section class="card result-card animate-fade-in delay-200">
+                <h2 class="card-title"><i class="fa-solid fa-chart-pie text-accent"></i> 本週薪資結算</h2>
+                
+                <div class="result-stats">
+                    <div class="stat-box main-stat">
+                        <span class="stat-label">預估總薪資 (TWD)</span>
+                        <span class="stat-value" id="stat-total-salary">$ 0</span>
+                    </div>
+                    
+                    <div class="stat-divider"></div>
+                    
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">總工作時數</span>
+                            <span class="stat-value-sub" id="stat-total-hours">0.0 <span class="unit">h</span></span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">正常工時薪資</span>
+                            <span class="stat-value-sub" id="stat-normal-pay">$ 0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">總加班時數</span>
+                            <span class="stat-value-sub" id="stat-ot-hours">0.0 <span class="unit">h</span></span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">加班費金額</span>
+                            <span class="stat-value-sub text-accent-light" id="stat-ot-pay">$ 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="btn-export-print">
+                        <i class="fa-solid fa-print"></i> 預覽與列印簽到表
+                    </button>
+                </div>
+
+                <div class="ot-formula-notice">
+                    <p class="notice-title"><i class="fa-solid fa-circle-info"></i> 勞基法加班費計算公式：</p>
+                    <ul>
+                        <li>正常工時：前 8 小時按原時薪計算。</li>
+                        <li>延長工時前 2 小時：時薪 × 1.34 (即 4/3)。</li>
+                        <li>延長工時後 2 小時：時薪 × 1.67 (即 5/3)。</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- SEO FAQ 常見問題問答區 -->
+        <section class="card faq-card animate-fade-in delay-300" id="faq-section">
+            <h2 class="card-title"><i class="fa-solid fa-circle-question text-accent"></i> 台灣勞基法工時與加班費常見問答 (FAQ)</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3 class="faq-question">Q1：如何計算延長工時（加班）的加班費率？</h3>
+                    <div class="faq-answer">
+                        根據《勞基法》第 24 條規定，雇主延長勞工工作時間者，其延長工作時間之工資依下列標準加給：
+                        <ul>
+                            <li>延長工作時間在 **2 小時以內**者，按平日每小時工資額加給 **3 分之 1 以上**（約 1.34 倍）。</li>
+                            <li>再延長工作時間在 **2 小時以內**者，按平日每小時工資額加給 **3 分之 2 以上**（約 1.67 倍）。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Q2：每日正常工時的上限是多少？</h3>
+                    <div class="faq-answer">
+                        依勞基法第 30 條規定，勞工每日正常工作時間不得超過 **8 小時**，每週正常工作時間不得超過 **40 小時**。每日正常工時加延長工時（加班），一日不得超過 **12 小時**。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Q3：休息時間（例如午休）是否算在工時內？</h3>
+                    <div class="faq-answer">
+                        **不算。** 勞基法第 35 條規定，勞工繼續工作 4 小時，應有至少 30 分鐘之休息。休息時間內勞工可自由支配，不需受雇主拘束，因此不計入工作時間與薪資計算中。本計算機已內建「休息時間扣除」欄位以精確計算實得工時。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Q4：本計算機的資料會被上傳到伺服器嗎？</h3>
+                    <div class="faq-answer">
+                        **完全不會。** 本網站是一套 100% 運行於您瀏覽器本地端（Client-side）的工具。您輸入的所有時薪、上下班時間等敏感資料，皆直接保存在您手機或電腦的本地瀏覽器暫存（LocalStorage）中，絕不上傳至任何外部伺服器，請放心使用。
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="app-footer">
+        <div class="container">
+            <p>© 2026 TaiwanTime. 專為台灣勞工打造的免費高效能工具。所有計算規則均符合台灣最新勞基法基準。</p>
+            <p class="github-badge">託管於 GitHub Pages | 免費安全無毒</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript 邏輯 -->
+    <script src="app.js"></script>
+</body>
+</html>
