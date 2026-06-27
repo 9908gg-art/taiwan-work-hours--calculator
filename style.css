@@ -74,7 +74,7 @@ body {
 /* 頁首 Header 樣式 */
 .app-header {
     position: relative;
-    padding: 60px 0 40px;
+    padding: 24px 0 12px;
     text-align: center;
     background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
 }
@@ -88,9 +88,9 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
     background: rgba(255, 255, 255, 0.03);
-    padding: 8px 16px;
+    padding: 4px 10px;
     border-radius: 50px;
     border: 1px solid var(--border-color);
 }
@@ -109,7 +109,7 @@ body {
 }
 
 .app-header h1 {
-    font-size: 2.5rem;
+    font-size: 1.8rem;
     font-weight: 700;
     margin-bottom: 12px;
     background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
@@ -120,7 +120,7 @@ body {
 
 .app-header .subtitle {
     color: var(--text-secondary);
-    font-size: 1.1rem;
+    font-size: 0.85rem;
     max-width: 600px;
     margin: 0 auto;
 }
@@ -134,8 +134,8 @@ body {
 .workspace-grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
-    gap: 24px;
-    margin-top: 24px;
+    gap: 12px;
+    margin-top: 12px;
 }
 
 /* 卡片基礎樣式 (Glassmorphism) */
@@ -145,7 +145,7 @@ body {
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    padding: 28px;
+    padding: 14px 18px;
     box-shadow: var(--shadow-md);
     transition: var(--transition-smooth);
 }
@@ -156,9 +156,9 @@ body {
 }
 
 .card-title {
-    font-size: 1.25rem;
+    font-size: 1rem;
     font-weight: 600;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -207,9 +207,9 @@ input[type="time"] {
     background-color: rgba(15, 23, 42, 0.6);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
-    padding: 12px 16px;
+    padding: 8px 12px;
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: 0.9rem;
     font-weight: 500;
     transition: var(--transition-smooth);
 }
@@ -247,7 +247,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .settings-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 12px;
 }
 
 /* 每日工時清單 */
@@ -255,22 +255,22 @@ input[type="number"]::-webkit-outer-spin-button {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
 .days-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 8px;
 }
 
 .day-row {
     display: grid;
     grid-template-columns: 80px 1fr 1fr 1fr;
-    gap: 16px;
+    gap: 10px;
     align-items: center;
     background: rgba(255, 255, 255, 0.02);
-    padding: 14px 20px;
+    padding: 8px 12px;
     border-radius: var(--radius-sm);
     border: 1px solid rgba(255, 255, 255, 0.03);
     transition: var(--transition-smooth);
@@ -310,7 +310,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .day-total .hours-val {
-    font-size: 1.15rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--color-accent);
 }
@@ -325,8 +325,8 @@ input[type="number"]::-webkit-outer-spin-button {
     background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
-    padding: 24px;
-    margin-bottom: 24px;
+    padding: 14px;
+    margin-bottom: 12px;
 }
 
 .stat-box {
@@ -341,13 +341,13 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .main-stat .stat-label {
-    font-size: 0.95rem;
+    font-size: 0.80rem;
     color: var(--text-secondary);
     margin-bottom: 4px;
 }
 
 .main-stat .stat-value {
-    font-size: 2.25rem;
+    font-size: 1.8rem;
     font-weight: 800;
     color: var(--text-primary);
     text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -392,9 +392,9 @@ input[type="number"]::-webkit-outer-spin-button {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    font-size: 1rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    padding: 14px 28px;
+    padding: 8px 16px;
     border-radius: var(--radius-sm);
     border: none;
     cursor: pointer;
@@ -434,11 +434,11 @@ input[type="number"]::-webkit-outer-spin-button {
 .ot-formula-notice {
     background: rgba(255, 255, 255, 0.01);
     border-left: 4px solid var(--color-primary);
-    padding: 16px;
+    padding: 10px;
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     color: var(--text-secondary);
-    margin-top: 24px;
+    margin-top: 12px;
 }
 
 .notice-title {
@@ -464,18 +464,18 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* FAQ 常見問題問答區 */
 .faq-card {
-    margin-top: 36px;
+    margin-top: 18px;
 }
 
 .faq-list {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 12px;
 }
 
 .faq-item {
     border-bottom: 1px solid var(--border-color);
-    padding-bottom: 20px;
+    padding-bottom: 10px;
 }
 
 .faq-item:last-child {
@@ -484,14 +484,14 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .faq-question {
-    font-size: 1.05rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     color: var(--text-primary);
 }
 
 .faq-answer {
-    font-size: 0.95rem;
+    font-size: 0.80rem;
     color: var(--text-secondary);
 }
 
